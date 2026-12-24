@@ -3,153 +3,255 @@ Find the line number with the bug. Line 1 is the 'def' line.
 Reply only with one answer per line, like 1:3 (question 1, line 3).
 
 Question 1
-1  def find_max(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n < best:
-5              best = n
-6      return best
+1  def compress(text):
+2      result = []
+3      count = 1
+4      for i in range(1, len(text)):
+5          if text[i] == text[i - 1]:
+6              count += 1
+7          else:
+8              result.append((text[i - 1], count))
+9              count = 0
+10      if text:
+11          result.append((text[-1], count))
+12      return result
 
 Question 2
-1  def even_total(numbers):
-2      count = 0
-3      for n in numbers:
-4          if n % 2 == 0:
-5              count = 1
-6      return count
+1  def check_brackets(text):
+2      pairs = {")": "(", "]": "[", "}": "{"}
+3      stack = []
+4      for ch in text:
+5          if ch in "([{":
+6              stack.append(ch)
+7          elif ch in pairs:
+8              if not stack or stack.pop() != pairs[ch]:
+9                  return True
+10      return not stack
 
 Question 3
-1  def backwards(word):
-2      result = ""
-3      for letter in word:
-4          result = letter
-5      return result
+1  def search(items, target):
+2      low = 0
+3      high = len(items) - 2
+4      while low <= high:
+5          mid = (low + high) // 2
+6          if items[mid] == target:
+7              return mid
+8          if items[mid] < target:
+9              low = mid + 1
+10          else:
+11              high = mid - 1
+12      return -1
 
 Question 4
-1  def biggest(numbers):
-2      best = 0
-3      for n in numbers:
-4          if n > best:
-5              best = n
-6      return best
+1  def is_balanced(text):
+2      pairs = {")": "(", "]": "[", "}": "{"}
+3      stack = []
+4      for ch in text:
+5          if ch in "([{":
+6              stack.append(ch)
+7          elif ch in pairs:
+8              if not stack or stack.pop() != pairs[ch]:
+9                  return True
+10      return not stack
 
 Question 5
-1  def find_max(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n < best:
-5              best = n
-6      return best
+1  def encode(text):
+2      result = []
+3      count = 0
+4      for i in range(1, len(text)):
+5          if text[i] == text[i - 1]:
+6              count += 1
+7          else:
+8              result.append((text[i - 1], count))
+9              count = 1
+10      if text:
+11          result.append((text[-1], count))
+12      return result
 
 Question 6
-1  def backwards(word):
-2      result = ""
-3      for letter in word:
-4          result = letter
-5      return result
+1  def combine(a, b):
+2      out = []
+3      i = j = 0
+4      while i < len(a) and j < len(b):
+5          if a[i] <= b[j]:
+6              out.append(a[i])
+7              i += 1
+8          else:
+9              out.append(b[j])
+10              j += 1
+11      out.extend(a[i + 1:])
+12      out.extend(b[j:])
+13      return out
 
 Question 7
-1  def find_max(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n < best:
-5              best = n
-6      return best
+1  def max_run(numbers):
+2      best = 0
+3      current = numbers[0]
+4      for n in numbers[1:]:
+5          current = max(n, current + n)
+6          best = max(best, current)
+7      return best
 
 Question 8
-1  def backwards(word):
-2      result = ""
-3      for letter in word:
-4          result = letter + result
-5      return word
+1  def find_index(items, target):
+2      low = 0
+3      high = len(items) - 1
+4      while low <= high:
+5          mid = (low + high) // 2
+6          if items[mid] == target:
+7              return mid
+8          if items[mid] < target:
+9              low = mid + 1
+10          else:
+11              high = mid - 2
+12      return -1
 
 Question 9
-1  def largest(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n > best:
-5              best = numbers[0]
-6      return best
+1  def join_sorted(a, b):
+2      out = []
+3      i = j = 0
+4      while i < len(a) and j < len(b):
+5          if a[i] >= b[j]:
+6              out.append(a[i])
+7              i += 1
+8          else:
+9              out.append(b[j])
+10              j += 1
+11      out.extend(a[i:])
+12      out.extend(b[j:])
+13      return out
 
 Question 10
-1  def backwards(word):
-2      result = ""
-3      for letter in word:
-4          result = letter + result
-5      return word
+1  def combine(a, b):
+2      out = []
+3      i = j = 0
+4      while i < len(a) and j < len(b):
+5          if a[i] <= b[j]:
+6              out.append(a[i])
+7              i += 1
+8          else:
+9              out.append(b[j])
+10              j += 1
+11      out.extend(a[i:])
+12      out.extend(b[j + 1:])
+13      return out
 
 Question 11
-1  def reverse(word):
-2      result = ""
-3      for letter in word:
-4          result = result + letter
-5      return result
+1  def best_sum(numbers):
+2      best = numbers[0]
+3      current = 0
+4      for n in numbers[1:]:
+5          current = max(n, current + n)
+6          best = max(best, current)
+7      return best
 
 Question 12
-1  def sum_list(numbers):
-2      result = 1
-3      for n in numbers:
-4          result += n
-5      return result
+1  def pack(text):
+2      result = []
+3      count = 1
+4      for i in range(1, len(text) - 1):
+5          if text[i] == text[i - 1]:
+6              count += 1
+7          else:
+8              result.append((text[i - 1], count))
+9              count = 1
+10      if text:
+11          result.append((text[-1], count))
+12      return result
 
 Question 13
-1  def flip_word(word):
-2      result = ""
-3      for letter in word:
-4          result = letter
-5      return result
+1  def is_balanced(text):
+2      pairs = {")": "(", "]": "[", "}": "{"}
+3      stack = []
+4      for ch in text:
+5          if ch in "([{":
+6              stack.append(ch)
+7          elif ch in pairs:
+8              if stack and stack.pop() != pairs[ch]:
+9                  return False
+10      return not stack
 
 Question 14
-1  def flip_word(word):
-2      result = ""
-3      for letter in word:
-4          result = result + letter
-5      return result
+1  def next_best(numbers):
+2      first = second = float("-inf")
+3      for n in numbers:
+4          if n >= first:
+5              second = first
+6              first = n
+7          elif first > n > second:
+8              second = n
+9      return second
 
 Question 15
-1  def how_many_even(numbers):
-2      count = 0
-3      for n in numbers:
-4          if n % 2 == 0:
-5              count = 1
-6      return count
+1  def is_balanced(text):
+2      pairs = {")": "(", "]": "[", "}": "{"}
+3      stack = []
+4      for ch in text:
+5          if ch in "([{":
+6              stack.append(ch)
+7          elif ch in pairs:
+8              if not stack or stack[-1] != pairs[ch]:
+9                  return False
+10      return not stack
 
 Question 16
-1  def largest(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n > best:
-5              best = n
-6      return n
+1  def pack(text):
+2      result = []
+3      count = 1
+4      for i in range(1, len(text)):
+5          if text[i] == text[i - 1]:
+6              count += 1
+7          else:
+8              result.append((text[i], count))
+9              count = 1
+10      if text:
+11          result.append((text[-1], count))
+12      return result
 
 Question 17
-1  def biggest(numbers):
-2      best = numbers[0]
-3      for n in numbers:
-4          if n > best:
-5              best = n
-6      return n
+1  def locate(items, target):
+2      low = 0
+3      high = len(items) - 1
+4      while low <= high:
+5          mid = (low + high) // 2
+6          if items[mid] == target:
+7              return mid
+8          if items[mid] < target:
+9              low = mid + 2
+10          else:
+11              high = mid - 1
+12      return -1
 
 Question 18
-1  def biggest(numbers):
-2      best = numbers[0]
+1  def runner_up(numbers):
+2      first = second = float("-inf")
 3      for n in numbers:
-4          if n > best:
-5              best = numbers[0]
-6      return best
+4          if n > first:
+5              second = n
+6              first = n
+7          elif first > n > second:
+8              second = n
+9      return second
 
 Question 19
-1  def count_even(numbers):
-2      count = 0
-3      for n in numbers:
-4          if n % 2 == 0:
-5              count = 1
-6      return count
+1  def top_window(numbers):
+2      best = numbers[0]
+3      current = numbers[0]
+4      for n in numbers:
+5          current = max(n, current + n)
+6          best = max(best, current)
+7      return best
 
 Question 20
-1  def count_even(numbers):
-2      count = 0
-3      for n in numbers:
-4          if n % 2 == 0:
-5              count = 1
-6      return count
+1  def encode(text):
+2      result = []
+3      count = 1
+4      for i in range(1, len(text) - 1):
+5          if text[i] == text[i - 1]:
+6              count += 1
+7          else:
+8              result.append((text[i - 1], count))
+9              count = 1
+10      if text:
+11          result.append((text[-1], count))
+12      return result
